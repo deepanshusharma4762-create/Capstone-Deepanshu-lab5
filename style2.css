@@ -1,0 +1,226 @@
+:root {
+    --background: #121212;
+    --card: #202020;
+    --primary: #f97316;
+    --text: #ffffff;
+    --spacing: 1rem;
+    --font: Arial, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font);
+    background-color: var(--background);
+    color: var(--text);
+}
+
+header {
+    background-color: var(--card);
+    padding: var(--spacing);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header img {
+    width: 50px;
+    vertical-align: middle;
+}
+
+h1, h2 {
+    color: var(--primary);
+}
+
+nav {
+    display: flex;
+    gap: 1rem;
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+nav a {
+    margin: 0.5rem;
+}
+
+main {
+    width: 92%;
+    margin: auto;
+}
+
+section {
+    padding: 2rem 0;
+}
+
+.hero {
+    text-align: center;
+    animation: fadeIn 1s ease;
+}
+
+.hero img {
+    width: 100%;
+    max-height: 350px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+#statistics .cards,
+#portfolio .cards {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.card {
+    background-color: var(--card);
+    padding: 1.5rem;
+    border-radius: 10px;
+}
+
+form {
+    max-width: 500px;
+    margin: auto;
+}
+
+label {
+    display: block;
+    margin-top: 1rem;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 0.8rem;
+    margin-top: 0.5rem;
+    border: 1px solid #555;
+    border-radius: 6px;
+}
+
+button, .hero a, .card a {
+    display: inline-block;
+    background-color: var(--primary);
+    color: #121212;
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 6px;
+    margin-top: 1rem;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+footer {
+    background-color: var(--card);
+    padding: 2rem;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+footer a {
+    margin: 0.5rem;
+}
+
+.card, a, button {
+    transition: all 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px var(--primary);
+}
+
+nav a:hover {
+    color: white;
+}
+
+button:hover, .hero a:hover, .card a:hover {
+    opacity: 0.8;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+@media (max-width: 1024px) {
+
+    header {
+        flex-wrap: wrap;
+    }
+
+    nav {
+        flex-wrap: wrap;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    #statistics .cards,
+    #portfolio .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .cards,
+    #statistics .cards,
+    #portfolio .cards {
+        grid-template-columns: 1fr;
+    }
+
+    footer {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+
+    html {
+        font-size: 14px;
+    }
+
+    .hero img {
+        max-height: 180px;
+    }
+
+    .card {
+        padding: 1rem;
+    }
+}
+footer a {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
